@@ -4,6 +4,8 @@ An Office.js task pane add-in for Microsoft Excel Online and Excel Desktop that 
 
 ![Katalog Revisi Add-in Demo](./docs/brag-preview.gif)
 
+Watch or download the full 1080p launch film with audio: [docs/launch-film-1080p.mp4](./docs/launch-film-1080p.mp4)
+
 > **Privacy Note:** Workbook files and real catalog spreadsheets are excluded via `.gitignore` and never committed to this repository. *(The task pane UI and sheet labels are localized in Indonesian for catalog review teams.)*
 
 ---
