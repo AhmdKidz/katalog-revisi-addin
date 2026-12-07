@@ -1,41 +1,46 @@
-# Koreksi Klasifikasi Katalog (Excel Add-in) — v2
+# Resource Catalog Classification Review (Excel Office.js Add-in)
 
-Add-in Excel (Office.js, task pane) untuk meninjau dan mengoreksi klasifikasi katalog sumber daya (`Katalog_DG_V2_Rapih`, `Katalog_DSU_V2`, dan sheet sejenis). Berjalan di Excel Online maupun Excel Desktop.
+An Office.js task pane add-in for Microsoft Excel Online and Excel Desktop that validates 3-level resource catalog classifications against a master taxonomy sheet (`Master_Level`), suggests Level 3 matches, highlights edited cells, relocates corrected rows into their matching groups, and writes an audit trail to a `Log` sheet.
 
-## Cara kerja (v2: koreksi langsung)
+![Katalog Revisi Add-in Demo](./docs/brag-preview.gif)
 
-1. Add-in mendeteksi otomatis baris judul pada sheet aktif.
-2. Klik sel pada baris mana pun: panel menampilkan data baris, klasifikasi saat ini, dan hasil pengecekan terhadap `Master_Level`.
-3. Bagian **Koreksi**: Level 1 (dropdown), Level 2, Level 3, Nama Produk / Pekerjaan, dan Spesifikasi (ketik + saran, atau klik panah untuk daftar). Kode Level 2 mengikuti Level 2 otomatis.
-4. **Simpan koreksi** menulis perubahan langsung ke baris tersebut; sel yang berubah diwarnai kuning.
-5. Baris otomatis pindah ke kelompok yang benar (opsi dapat dimatikan).
-6. Satu-satunya kolom baru: **Catatan Koreksi** (kanan tabel). Isi catatan tersimpan otomatis.
-7. Semua perubahan (nilai lama/baru, pindah baris, catatan, tandai valid) dicatat di sheet **Log**.
+> **Privacy Note:** Workbook files and real catalog spreadsheets are excluded via `.gitignore` and never committed to this repository. *(The task pane UI and sheet labels are localized in Indonesian for catalog review teams.)*
+
+---
+
+## How It Works
+
+1. **Header & Row Sync:** Automatically detects column headers on the active worksheet and reads the currently selected row into the **Koreksi Klasifikasi** task pane.
+2. **Master Taxonomy Validation:** Checks `Level 1`, `Kode Level 2`, `Level 2`, and `Level 3` against `Master_Level` (supporting up to 20,000 master rows) and generates Level 3 suggestions from product names.
+3. **Inline Correction & Combobox Filtering:** Updates `Level 1` through `Level 3`, `Nama Produk / Pekerjaan`, and `Spesifikasi` with searchable dropdowns, automatically pairing `Kode Level 2` when `Level 2` changes.
+4. **Visual Audit & Auto-Relocation:** Clicking **Simpan koreksi** writes edits back to Excel, fills changed cells in yellow (`#FFFF00`), saves notes to the `Catatan Koreksi` column, and moves the row into its matching taxonomy group (with an optional follow-screen toggle).
+5. **Automated Audit Log:** Appends timestamp, sheet name, start/end row numbers, action type, old/new values, final taxonomy path, and notes to the `Log` sheet.
+
+---
 
 ## Hosting (Cloudflare Pages)
 
-| Pengaturan | Nilai |
-| --- | --- |
+| Setting | Value |
+| :--- | :--- |
 | Production branch | `main` |
 | Framework preset | `None` |
-| Build command | kosong |
+| Build command | *(empty)* |
 | Build output directory | `public` |
 
-Jika URL berbeda dari `https://katalog-revisi-addin.pages.dev/`, ubah `manifest.xml`.
+Default add-in manifest URL: `https://katalog-revisi-addin.pages.dev/`. Update `manifest.xml` if deploying to a different domain.
 
-## Uji lokal
+---
 
-```
-npx office-addin-dev-certs install
-node server.mjs
-```
+## Local Development & Testing
 
-Lalu pasang `manifest-localhost.xml` (Excel Online: Insert → Add-ins → Upload My Add-in; Excel Desktop: Shared Folder Catalog).
-
-## Pengembangan
-
-```
+### Run unit tests
+```bash
 npm test
 ```
 
-Jangan commit workbook/data katalog (sudah ada di `.gitignore`).
+### Sideload locally over HTTPS
+```bash
+npx office-addin-dev-certs install
+node server.mjs
+```
+Then upload `manifest-localhost.xml` in Excel Online (**Insert -> Add-ins -> Upload My Add-in**) or via a Shared Folder Catalog in Excel Desktop.
